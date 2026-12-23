@@ -263,6 +263,9 @@ export function apply(ctx) {
   ctx.effect(() => webServer.register({
     kind: 'exact',
     path: ROUTE_PATH,
+    // DSH 0.3 defaults routes to auth:'required'; this route guards itself with
+    // same-origin and loopback checks, and the Remote hook's loopback fetch has no cookie.
+    auth: 'anonymous',
     handler: async (req, res) => {
       if (req.method !== 'POST') {
         res.writeHead(405, { allow: 'POST' })

@@ -53,6 +53,8 @@ curl -sS -X POST http://127.0.0.1:<port>/api-ext/session.delete \
 # {"ok":true,"value":{"detached":true,"agentDisposed":false,"workspaces":1,"files":1}}
 ```
 
+> 0.3.0 兼容：`webServer.register` 的 `auth` 从 0.3.0 起默认 `required`，本插件显式设为 `anonymous`，由处理器自己的同源 + 回环校验保护，远程删除钩子的本机 fetch 才能继续命中。
+
 ## 边界
 
 - 不碰子会话：删父会话不会连带删它的 subagent 会话日志。
